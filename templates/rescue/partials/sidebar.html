@@ -1,0 +1,24 @@
+{% comment %}============================================
+统一导航栏（所有页面共用）
+修改此处 = 全站导航栏同时修改
+
+如某页面需要特殊导航栏样式，include 时传 variant：
+在模板中写：{% include 'rescue/partials/sidebar.html' with variant='certify' %}
+对应变体样式写在 static/rescue/css/sidebar.css 中
+============================================{% endcomment %}
+<div class="sidebar{% if variant %} {{ variant }}{% endif %}" id="sidebar">
+    <button class="close-btn" onclick="toggleSidebar()">✕</button>
+    <div class="sidebar-title">📋 导航菜单</div>
+    <a href="/" class="nav-link">🚨 急救·马上救</a>
+    <a href="/ai/" class="nav-link">🤳 路人帮看看</a>
+    <a href="/knowledge/" class="nav-link">📚 知识库</a>
+    <a href="/memo/" class="nav-link">📋 应急预案备忘录</a>
+    <a href="/profile/" class="nav-link">👤 个人中心</a>
+    <a href="/logout/" class="nav-link">🚪 退出登录</a>
+</div>
+
+<!-- 遮罩层（点击侧边栏外区域关闭） -->
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<!-- 汉堡按钮 -->
+<button class="toggle-btn" id="toggleBtn" onclick="toggleSidebar()">☰</button>

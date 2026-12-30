@@ -1,0 +1,30 @@
+{% comment %}本页使用说明浮标 + 弹窗（全站共用，文案配置在 static/rescue/js/guide.js）
+注意：类名与 ID 统一加 pguide- 前缀，避免与各页面原有 guideModal / guideOverlay 等冲突
+用法：{% include 'rescue/partials/guide.html' with guide_page='memo' %}{% endcomment %}
+<link rel="stylesheet" href="/static/rescue/css/guide.css?v=2">
+<div class="pguide-root" data-guide-page="{{ guide_page|default:'' }}">
+    <button type="button" class="pguide-fab" id="pguideFab" title="查看本页使用说明">
+        <span>📖</span><span>本页说明</span>
+    </button>
+    <div class="pguide-hint" id="pguideHint" role="button" tabindex="0">
+        <span>第一次来？点这里看本页说明</span>
+        <button type="button" class="pguide-hint-close" id="pguideHintClose" aria-label="关闭提示">✕</button>
+    </div>
+</div>
+<div class="pguide-overlay" id="pguideOverlay" aria-hidden="true">
+    <div class="pguide-modal" role="dialog" aria-modal="true" aria-labelledby="pguideTitle">
+        <div class="pguide-head">
+            <div>
+                <div class="pguide-title" id="pguideTitle"></div>
+                <div class="pguide-sub" id="pguideSub"></div>
+            </div>
+            <button type="button" class="pguide-close" id="pguideClose" aria-label="关闭">✕</button>
+        </div>
+        <div class="pguide-body" id="pguideBody"></div>
+        <div class="pguide-foot">
+            <span class="pguide-foot-tip">随时可点右下角「📖 本页说明」再次打开</span>
+            <button type="button" class="pguide-ok" id="pguideOk">知道了</button>
+        </div>
+    </div>
+</div>
+<script src="/static/rescue/js/guide.js?v=2"></script>

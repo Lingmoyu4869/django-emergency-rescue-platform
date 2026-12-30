@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>专业救援指南</title>
+    <!-- 统一导航栏样式（全站共用，改 sidebar.css 即可） -->
+    <link rel="stylesheet" href="/static/rescue/css/sidebar.css">
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body{
+            background:#1e293b;
+            color:white;
+            padding:30px 20px;
+        }
+        .container{
+            max-width:1000px;
+            margin:auto;
+        }
+        .title{
+            text-align:center;
+            margin-bottom:30px;
+        }
+        .menu{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:12px;
+            margin-bottom:30px;
+        }
+        .menu button{
+            padding:14px;
+            background:rgba(255,255,255,0.1);
+            border:1px solid rgba(255,255,255,0.2);
+            border-radius:10px;
+            color:white;
+            cursor:pointer;
+        }
+        .content{
+            background:#0f172a;
+            padding:25px;
+            border-radius:16px;
+            line-height:1.8;
+            white-space:pre-line;
+        }
+        .back-btn{
+            background:#2563eb;
+            color:white;
+            border:none;
+            padding:12px 20px;
+            border-radius:10px;
+            cursor:pointer;
+            margin-bottom:20px;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        .back-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+        .back-btn:active {
+            transform: translateY(0);
+        }
+        .menu button{
+            padding:14px;
+            background:rgba(255,255,255,0.1);
+            border:1px solid rgba(255,255,255,0.2);
+            border-radius:10px;
+            color:white;
+            cursor:pointer;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        .menu button:hover {
+            background:rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        .menu button:active {
+            transform: translateY(0) scale(0.98);
+            background:rgba(255,255,255,0.15);
+        }
+        .menu button::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        .menu button:active::after {
+            width: 300px;
+            height: 300px;
+        }
+    </style>
+</head>
+<body data-username="{{ request.user.username }}">
+<!-- 统一导航栏（内容在 rescue/partials/sidebar.html） -->
+{% include 'rescue/partials/sidebar.html' %}
+<div class="container" id="proPage">
+    <div class="title">
+        <h1>🚑 专业救援指南</h1>
+    </div>
+
+    <button class="back-btn" onclick="window.location.href='/self-rescue/'">← 返回</button>
+
+    <div class="menu" id="menu">
+        <button onclick="show('drowning')">🌊 溺水急救</button>
+        <button onclick="show('electric')">⚡ 触电急救</button>
+        <button onclick="show('car')">🚗 车祸创伤</button>
+        <button onclick="show('earthquake')">🌍 坍塌救援</button>
+        <button onclick="show('fire')">🔥 烧伤急救</button>
+        <button onclick="show('cpr')">❤️ 标准CPR</button>
+        <button onclick="show('trauma')">🩸 多发伤评估</button>
+        <button onclick="show('general')">📋 通用原则</button>
+        <button onclick="showCustom()" style="border-color:rgba(16,185,129,0.5);background:rgba(16,185,129,0.15);">🧩 自定义</button>
+    </div>
+
+    <div class="content" id="content"></div>
+</div>
+
+<!-- 本页使用说明（右下角浮标 + 首次提示） -->
+{% include 'rescue/partials/guide.html' with guide_page='pro' %}
+<!-- 页面逻辑脚本（导航栏交互在 sidebar.js，手势解锁在 gesture_lock.js，专业版自定义在 pro_custom.js） -->
+<script src="/static/rescue/js/sidebar.js"></script>
+<script src="/static/rescue/js/pro.js"></script>
+<script src="/static/rescue/js/gesture_lock.js"></script>
+<script src="/static/rescue/js/pro_custom.js"></script>
+<script>document.addEventListener('DOMContentLoaded', function(){ window.initProGestureLock && window.initProGestureLock(); });</script>
+</body>
+</html>

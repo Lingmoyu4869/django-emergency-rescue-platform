@@ -1,0 +1,721 @@
+{
+  "index_stats": {
+    "items": 34,
+    "chunks": 97,
+    "guides": 16,
+    "folders": 5,
+    "cards": 13,
+    "chars": 32437,
+    "built_at": "2026-12-22T16:47:24"
+  },
+  "min_score": 0.09,
+  "answerable_total": 25,
+  "hit@1": 0.96,
+  "hit@3": 1.0,
+  "mrr": 0.98,
+  "unanswerable_total": 5,
+  "refusal_rate": 1.0,
+  "details": [
+    {
+      "question": "心肺复苏按压深度是多少",
+      "expected": [
+        "guide:cpr_aed"
+      ],
+      "top3": [
+        {
+          "source_id": "card:coma",
+          "title": "昏迷",
+          "score": 0.1736
+        },
+        {
+          "source_id": "guide:cpr_aed",
+          "title": "CPR 与 AED 急救指南（🧒 儿童版在文末）",
+          "score": 0.1604
+        },
+        {
+          "source_id": "guide:cpr_aed",
+          "title": "CPR 与 AED 急救指南（🧒 儿童版在文末）",
+          "score": 0.1588
+        }
+      ],
+      "rank": 2,
+      "hit@1": false,
+      "hit@3": true
+    },
+    {
+      "question": "AED 怎么使用",
+      "expected": [
+        "guide:cpr_aed"
+      ],
+      "top3": [
+        {
+          "source_id": "guide:cpr_aed",
+          "title": "CPR 与 AED 急救指南（🧒 儿童版在文末）",
+          "score": 0.1324
+        },
+        {
+          "source_id": "guide:cpr_aed",
+          "title": "CPR 与 AED 急救指南（🧒 儿童版在文末）",
+          "score": 0.1123
+        },
+        {
+          "source_id": "card:coma",
+          "title": "昏迷",
+          "score": 0.1054
+        }
+      ],
+      "rank": 1,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "question": "儿童心肺复苏和成人有什么区别",
+      "expected": [
+        "guide:cpr_aed"
+      ],
+      "top3": [
+        {
+          "source_id": "guide:cpr_aed",
+          "title": "CPR 与 AED 急救指南（🧒 儿童版在文末）",
+          "score": 0.2402
+        },
+        {
+          "source_id": "card:coma",
+          "title": "昏迷",
+          "score": 0.163
+        },
+        {
+          "source_id": "guide:cpr_aed",
+          "title": "CPR 与 AED 急救指南（🧒 儿童版在文末）",
+          "score": 0.1443
+        }
+      ],
+      "rank": 1,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "question": "海姆立克急救法怎么做",
+      "expected": [
+        "card:choking",
+        "guide:heimlich"
+      ],
+      "top3": [
+        {
+          "source_id": "card:choking",
+          "title": "气道梗阻（噎住）",
+          "score": 0.2954
+        },
+        {
+          "source_id": "guide:heimlich",
+          "title": "海姆立克急救法",
+          "score": 0.2102
+        },
+        {
+          "source_id": "card:choking",
+          "title": "气道梗阻（噎住）",
+          "score": 0.169
+        }
+      ],
+      "rank": 1,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "question": "被狗咬了怎么处理",
+      "expected": [
+        "guide:animal_bite"
+      ],
+      "top3": [
+        {
+          "source_id": "guide:animal_bite",
+          "title": "动物咬伤 / 抓伤处理（狗咬、猫抓、鼠咬）",
+          "score": 0.3976
+        },
+        {
+          "source_id": "guide:animal_bite",
+          "title": "动物咬伤 / 抓伤处理（狗咬、猫抓、鼠咬）",
+          "score": 0.3043
+        },
+        {
+          "source_id": "card:pregnant",
+          "title": "孕妇急救",
+          "score": 0.0261
+        }
+      ],
+      "rank": 1,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "question": "流鼻血要仰头吗",
+      "expected": [
+        "guide:nosebleed"
+      ],
+      "top3": [
+        {
+          "source_id": "guide:nosebleed",
+          "title": "鼻出血（流鼻血）处理",
+          "score": 0.3797
+        },
+        {
+          "source_id": "card:bleeding",
+          "title": "大出血（止血）",
+          "score": 0.1792
+        },
+        {
+          "source_id": "guide:nosebleed",
+          "title": "鼻出血（流鼻血）处理",
+          "score": 0.1779
+        }
+      ],
+      "rank": 1,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "question": "癫痫发作能往嘴里塞东西吗",
+      "expected": [
+        "guide:seizure"
+      ],
+      "top3": [
+        {
+          "source_id": "guide:seizure",
+          "title": "癫痫 / 抽搐发作急救",
+          "score": 0.2987
+        },
+        {
+          "source_id": "guide:seizure",
+          "title": "癫痫 / 抽搐发作急救",
+          "score": 0.2296
+        },
+        {
+          "source_id": "card:heatstroke",
+          "title": "中暑急救",
+          "score": 0.1514
+        }
+      ],
+      "rank": 1,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "question": "严重过敏反应怎么处理",
+      "expected": [
+        "guide:anaphylaxis"
+      ],
+      "top3": [
+        {
+          "source_id": "guide:anaphylaxis",
+          "title": "严重过敏反应（过敏性休克）",
+          "score": 0.5
+        },
+        {
+          "source_id": "guide:anaphylaxis",
+          "title": "严重过敏反应（过敏性休克）",
+          "score": 0.3579
+        },
+        {
+          "source_id": "folder:forest:animals",
+          "title": "危险动物",
+          "score": 0.0356
+        }
+      ],
+      "rank": 1,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "question": "误服清洁剂能催吐吗",
+      "expected": [
+        "guide:poisoning"
+      ],
+      "top3": [
+        {
+          "source_id": "guide:poisoning",
+          "title": "误服 / 中毒急救",
+          "score": 0.1914
+        },
+        {
+          "source_id": "guide:poisoning",
+          "title": "误服 / 中毒急救",
+          "score": 0.1288
+        },
+        {
+          "source_id": "card:coma",
+          "title": "昏迷",
+          "score": 0.0187
+        }
+      ],
+      "rank": 1,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "question": "胸痛疑似心梗怎么办",
+      "expected": [
+        "guide:chest_pain"
+      ],
+      "top3": [
+        {
+          "source_id": "guide:chest_pain",
+          "title": "胸痛 / 疑似心梗急救",
+          "score": 0.2394
+        },
+        {
+          "source_id": "guide:chest_pain",
+          "title": "胸痛 / 疑似心梗急救",
+          "score": 0.2044
+        },
+        {
+          "source_id": "card:pregnant",
+          "title": "孕妇急救",
+          "score": 0.062
+        }
+      ],
+      "rank": 1,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "question": "失温怎么复温",
+      "expected": [
+        "guide:hypothermia"
+      ],
+      "top3": [
+        {
+          "source_id": "guide:hypothermia",
+          "title": "失温与冻伤急救",
+          "score": 0.214
+        },
+        {
+          "source_id": "guide:hypothermia",
+          "title": "失温与冻伤急救",
+          "score": 0.0789
+        },
+        {
+          "source_id": "card:heatstroke",
+          "title": "中暑急救",
+          "score": 0.0288
+        }
+      ],
+      "rank": 1,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "question": "低血糖昏迷能喂糖吗",
+      "expected": [
+        "guide:low_glucose"
+      ],
+      "top3": [
+        {
+          "source_id": "guide:low_glucose",
+          "title": "低血糖 / 糖尿病急症",
+          "score": 0.3349
+        },
+        {
+          "source_id": "guide:low_glucose",
+          "title": "低血糖 / 糖尿病急症",
+          "score": 0.1999
+        },
+        {
+          "source_id": "card:coma",
+          "title": "昏迷",
+          "score": 0.144
+        }
+      ],
+      "rank": 1,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "question": "烧烫伤能用冰敷吗",
+      "expected": [
+        "card:burn"
+      ],
+      "top3": [
+        {
+          "source_id": "card:burn",
+          "title": "烧烫伤",
+          "score": 0.2305
+        },
+        {
+          "source_id": "card:burn",
+          "title": "烧烫伤",
+          "score": 0.2113
+        },
+        {
+          "source_id": "card:burn",
+          "title": "烧烫伤",
+          "score": 0.1839
+        }
+      ],
+      "rank": 1,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "question": "有人触电怎么办",
+      "expected": [
+        "card:electric"
+      ],
+      "top3": [
+        {
+          "source_id": "card:electric",
+          "title": "触电",
+          "score": 0.1223
+        },
+        {
+          "source_id": "card:electric",
+          "title": "触电",
+          "score": 0.077
+        },
+        {
+          "source_id": "card:electric",
+          "title": "触电",
+          "score": 0.0547
+        }
+      ],
+      "rank": 1,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "question": "中风 FAST 怎么识别",
+      "expected": [
+        "card:stroke",
+        "guide:stroke_fast"
+      ],
+      "top3": [
+        {
+          "source_id": "card:stroke",
+          "title": "脑卒中（中风）",
+          "score": 0.2717
+        },
+        {
+          "source_id": "guide:stroke_fast",
+          "title": "脑卒中 FAST 识别急救",
+          "score": 0.1714
+        },
+        {
+          "source_id": "guide:stroke_fast",
+          "title": "脑卒中 FAST 识别急救",
+          "score": 0.1343
+        }
+      ],
+      "rank": 1,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "question": "孕妇破水怎么办",
+      "expected": [
+        "card:pregnant",
+        "guide:pregnant_notice"
+      ],
+      "top3": [
+        {
+          "source_id": "card:pregnant",
+          "title": "孕妇急救",
+          "score": 0.1069
+        },
+        {
+          "source_id": "card:pregnant",
+          "title": "孕妇急救",
+          "score": 0.0656
+        },
+        {
+          "source_id": "card:pregnant",
+          "title": "孕妇急救",
+          "score": 0.0512
+        }
+      ],
+      "rank": 1,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "question": "地震时怎么避险",
+      "expected": [
+        "card:earthquake"
+      ],
+      "top3": [
+        {
+          "source_id": "card:earthquake",
+          "title": "地震避险",
+          "score": 0.2047
+        },
+        {
+          "source_id": "card:earthquake",
+          "title": "地震避险",
+          "score": 0.172
+        },
+        {
+          "source_id": "card:coma",
+          "title": "昏迷",
+          "score": 0.005
+        }
+      ],
+      "rank": 1,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "question": "火灾逃生怎么做",
+      "expected": [
+        "card:fire"
+      ],
+      "top3": [
+        {
+          "source_id": "card:fire",
+          "title": "火灾逃生",
+          "score": 0.2125
+        },
+        {
+          "source_id": "card:fire",
+          "title": "火灾逃生",
+          "score": 0.1298
+        },
+        {
+          "source_id": "card:fire",
+          "title": "火灾逃生",
+          "score": 0.1226
+        }
+      ],
+      "rank": 1,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "question": "煤气泄漏能开灯吗",
+      "expected": [
+        "card:coma",
+        "card:gas_poison"
+      ],
+      "top3": [
+        {
+          "source_id": "card:gas_poison",
+          "title": "燃气 / 一氧化碳中毒",
+          "score": 0.2915
+        },
+        {
+          "source_id": "card:gas_poison",
+          "title": "燃气 / 一氧化碳中毒",
+          "score": 0.2869
+        },
+        {
+          "source_id": "card:gas_poison",
+          "title": "燃气 / 一氧化碳中毒",
+          "score": 0.1953
+        }
+      ],
+      "rank": 1,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "question": "被蛇咬了怎么办",
+      "expected": [
+        "card:snakebite"
+      ],
+      "top3": [
+        {
+          "source_id": "card:snakebite",
+          "title": "蛇咬伤急救",
+          "score": 0.1742
+        },
+        {
+          "source_id": "card:snakebite",
+          "title": "蛇咬伤急救",
+          "score": 0.0954
+        },
+        {
+          "source_id": "card:snakebite",
+          "title": "蛇咬伤急救",
+          "score": 0.0842
+        }
+      ],
+      "rank": 1,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "question": "溺水后怎么急救",
+      "expected": [
+        "card:drowning"
+      ],
+      "top3": [
+        {
+          "source_id": "card:drowning",
+          "title": "溺水",
+          "score": 0.139
+        },
+        {
+          "source_id": "card:drowning",
+          "title": "溺水",
+          "score": 0.1084
+        },
+        {
+          "source_id": "card:drowning",
+          "title": "溺水",
+          "score": 0.0802
+        }
+      ],
+      "rank": 1,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "question": "中暑怎么降温",
+      "expected": [
+        "card:heatstroke"
+      ],
+      "top3": [
+        {
+          "source_id": "card:heatstroke",
+          "title": "中暑急救",
+          "score": 0.1177
+        },
+        {
+          "source_id": "card:heatstroke",
+          "title": "中暑急救",
+          "score": 0.1174
+        },
+        {
+          "source_id": "card:heatstroke",
+          "title": "中暑急救",
+          "score": 0.0946
+        }
+      ],
+      "rank": 1,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "question": "灭火器怎么使用",
+      "expected": [
+        "folder:fire:extinguisher"
+      ],
+      "top3": [
+        {
+          "source_id": "folder:fire:extinguisher",
+          "title": "灭火器使用",
+          "score": 0.2661
+        },
+        {
+          "source_id": "card:fire",
+          "title": "火灾逃生",
+          "score": 0.1598
+        },
+        {
+          "source_id": "card:fire",
+          "title": "火灾逃生",
+          "score": 0.03
+        }
+      ],
+      "rank": 1,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "question": "骨折怎么固定",
+      "expected": [
+        "guide:fracture"
+      ],
+      "top3": [
+        {
+          "source_id": "guide:fracture",
+          "title": "骨折临时固定",
+          "score": 0.1856
+        },
+        {
+          "source_id": "guide:fracture",
+          "title": "骨折临时固定",
+          "score": 0.1691
+        },
+        {
+          "source_id": "guide:bleeding",
+          "title": "伤口止血与绷带包扎",
+          "score": 0.0372
+        }
+      ],
+      "rank": 1,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "question": "大出血怎么止血",
+      "expected": [
+        "card:bleeding",
+        "guide:bleeding"
+      ],
+      "top3": [
+        {
+          "source_id": "card:bleeding",
+          "title": "大出血（止血）",
+          "score": 0.3172
+        },
+        {
+          "source_id": "card:bleeding",
+          "title": "大出血（止血）",
+          "score": 0.1416
+        },
+        {
+          "source_id": "guide:bleeding",
+          "title": "伤口止血与绷带包扎",
+          "score": 0.1335
+        }
+      ],
+      "rank": 1,
+      "hit@1": true,
+      "hit@3": true
+    }
+  ],
+  "unanswerable_details": [
+    {
+      "question": "我家猫感冒了吃什么药",
+      "raw_best_score": 0.0348,
+      "default_hits": [],
+      "refused": true
+    },
+    {
+      "question": "量子力学怎么学",
+      "raw_best_score": 0.0251,
+      "default_hits": [],
+      "refused": true
+    },
+    {
+      "question": "手机屏幕碎了怎么修",
+      "raw_best_score": 0.0416,
+      "default_hits": [],
+      "refused": true
+    },
+    {
+      "question": "明天北京天气怎么样",
+      "raw_best_score": 0.0653,
+      "default_hits": [],
+      "refused": true
+    },
+    {
+      "question": "股票怎么买",
+      "raw_best_score": 0.0276,
+      "default_hits": [],
+      "refused": true
+    }
+  ],
+  "answer_smoke": {
+    "心肺复苏按压深度是多少": {
+      "mode": "retrieval_only",
+      "grounded": true,
+      "source_count": 2,
+      "answer_head": "当前未配置大模型或生成服务暂不可用，先为你展示知识库中检索到的相关资料原文摘要：\n[1] ❤️ CPR 与 AED · 🧒 儿童版在文末 CPR 与 AED 急"
+    },
+    "我家猫感冒了吃什么药": {
+      "mode": "no_context",
+      "grounded": false,
+      "source_count": 0,
+      "answer_head": "现有知识库资料不足以回答这个问题。可以换个更具体的说法（如“心肺复苏按压深度”），或直接在下方搜索相关急救手册。\n⚠️ 如果正在发生危险，请立即拨打 120 /"
+    }
+  }
+}

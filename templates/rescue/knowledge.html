@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知识库 · 搜得到、找得快</title>
+    <!-- 统一导航栏样式（全站共用，改 static/rescue/css/sidebar.css 即可） -->
+    <link rel="stylesheet" href="/static/rescue/css/sidebar.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", "PingFang SC", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 24px 16px;
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 24px;
+            padding: 26px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        /* 页面头部 */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .header h1 {
+            color: #4c3d8f;
+            font-size: 26px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header .sub {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 6px;
+            line-height: 1.6;
+        }
+
+        .back-home {
+            color: #667eea;
+            font-size: 13px;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 8px 14px;
+            border: 1.5px solid #c7d2fe;
+            border-radius: 999px;
+            white-space: nowrap;
+            transition: all .2s;
+        }
+
+        .back-home:hover {
+            background: #eef2ff;
+        }
+
+        /* 搜索框 */
+        .search-box {
+            position: relative;
+            margin: 16px 0 12px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 46px 14px 18px;
+            font-size: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            outline: none;
+            background: #f8fafc;
+            color: #1e293b;
+            transition: all .2s;
+        }
+
+        .search-box input:focus {
+            border-color: #667eea;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.12);
+        }
+
+        .search-box .search-ico {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            color: #94a3b8;
+            pointer-events: none;
+        }
+
+        /* 快捷词 */
+        .quick-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0 18px;
+            align-items: center;
+        }
+
+        .quick-row .q-label {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .quick-chip {
+            border: 1px solid #e2e8f0;
+            background: #fff;
+            color: #475569;
+            font-size: 12px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all .2s;
+            font-family: inherit;
+        }
+
+        .quick-chip:hover {
+            background: #eef2ff;
+            border-color: #a5b4fc;
+            color: #4f46e5;
+        }
+
+        /* 分类 tab */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 14px;
+        }
+
+        .tab {
+            border: none;
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all .2s;
+            font-family: inherit;
+        }
+
+        .tab .cnt {
+            background: rgba(148, 163, 184, 0.18);
+            border-radius: 999px;
+            padding: 1px 7px;
+            font-size: 11px;
+            margin-left: 5px;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+        }
+
+        .tab.active .cnt {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        /* 结果区 */
+        .result-tip {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .group-head {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 700;
+            margin: 18px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .group-head::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #eef2f7;
+        }
+
+        .kb-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 12px;
+        }
+
+        /* 条目卡片（卡 / 手册 / 图鉴 / 我的） */
+        .kb-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #fff;
+            border: 1.5px solid #eef2f7;
+            border-radius: 14px;
+            padding: 13px 14px;
+            text-decoration: none;
+            color: inherit;
+            transition: all .18s;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+        }
+
+        .kb-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.16);
+            border-color: #c7d2fe;
+        }
+
+        .kb-ic {
+            width: 44px;
+            height: 44px;
+            flex: 0 0 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            background: #f1f5f9;
+        }
+
+        .kb-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .kb-t {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e293b;
+            line-height: 1.4;
+        }
+
+        .kb-t .badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 800;
+            color: #fff;
+            border-radius: 6px;
+            padding: 2px 7px;
+            vertical-align: 1px;
+            margin-right: 6px;
+        }
+
+        .b-card   { background: #e11d48; }
+        .b-guide  { background: #7c3aed; }
+        .b-folder { background: #059669; }
+        .b-my     { background: #2563eb; }
+        .b-pack   { background: #d97706; }
+
+        .kb-s {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 3px;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .kb-arrow {
+            color: #cbd5e1;
+            font-size: 16px;
+            flex: 0 0 auto;
+        }
+
+        /* 场景包卡片 */
+        .pack-card {
+            background: #fff;
+            border: 1.5px solid #fde68a;
+            border-radius: 16px;
+            padding: 16px 18px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            cursor: pointer;
+            transition: box-shadow .15s, border-color .15s;
+        }
+        .pack-card:hover { border-color: #f59e0b; box-shadow: 0 4px 14px rgba(245, 158, 11, .16); }
+
+        .pack-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pack-name {
+            font-size: 16px;
+            font-weight: 800;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .pack-status {
+            font-size: 11px;
+            font-weight: 700;
+            color: #d97706;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 999px;
+            padding: 2px 10px;
+        }
+
+        .pack-desc {
+            margin-top: 6px;
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .pack-block {
+            margin-top: 10px;
+        }
+
+        .pack-block .pb-label {
+            font-size: 11px;
+            color: #94a3b8;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .pack-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .pack-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            border-radius: 8px;
+            padding: 4px 10px;
+            text-decoration: none;
+            transition: all .2s;
+            border: none;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .pack-pill.link {
+            background: #eef2ff;
+            color: #4f46e5;
+            border: 1px solid #c7d2fe;
+        }
+
+        .pack-pill.link:hover {
+            background: #e0e7ff;
+        }
+
+        .pack-pill.soon {
+            background: #f1f5f9;
+            color: #94a3b8;
+            cursor: default;
+        }
+
+        button.back-home {
+            cursor: pointer;
+            font: inherit;
+        }
+
+        /* 页内阅读：知识库条目（卡片/手册/图鉴）点击预览 */
+        .kb-card[data-kb-kind] {
+            cursor: pointer;
+        }
+
+        /* 空 / 载入提示 */
+        .empty-box {
+            text-align: center;
+            color: #94a3b8;
+            padding: 46px 10px;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .foot-note {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 2px solid #f1f5f9;
+            color: #94a3b8;
+            font-size: 12px;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .mark {
+            color: #e11d48;
+            font-weight: 700;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 16px;
+                border-radius: 18px;
+            }
+
+            .kb-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body data-username="{{ request.user.username }}">
+
+<!-- 统一导航栏（内容在 templates/rescue/partials/sidebar.html） -->
+{% include 'rescue/partials/sidebar.html' %}
+<button class="toggle-btn" id="toggleBtn" onclick="toggleSidebar()">☰</button>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<div class="container">
+    <div class="header">
+        <div>
+            <h1>📚 知识库</h1>
+            <div class="sub">搜关键词或按分类浏览急救资料 · 点条目页内直接阅读，可一键「⬇ 下载到账户」随时看<br>
+                想看全部官方单元/按场景包勾选，点右上「📦 官方内容库」<br>
+                <span class="mark">⚠️ 真发生险情时别翻书，直接去「急救·马上救」按卡片一步步做。</span></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="back-home" id="kbStoreBtn" type="button" style="cursor:pointer;">📦 官方内容库</button>
+            <a class="back-home" href="/">🚨 去急救·马上救</a>
+        </div>
+    </div>
+
+    <div class="search-box">
+        <input id="kbInput" type="search" placeholder="搜：心肺复苏 / 海姆立克 / 骨折 / 突然倒地 / 噎住 / AED …" autocomplete="off">
+        <span class="search-ico">🔍</span>
+    </div>
+
+    <div class="quick-row" id="kbQuick"></div>
+
+    <div class="tabs" id="kbTabs"></div>
+
+    <div class="result-tip" id="kbTip"></div>
+    <div id="kbList"></div>
+    <div class="empty-box" id="kbEmpty" style="display:none;"></div>
+
+    <div class="foot-note">内置资料离线可用 · 更多「官方场景包」内容（迷路 / 蛇咬 / 失温 / 海边等）正在编制，编好后会自动同步到已下载账户<br>点条目直接在本页阅读；交互引导卡请到「急救·马上救」播放完整流程</div>
+</div>
+
+{% include 'rescue/partials/guide.html' with guide_page='knowledge' %}
+<script src="/static/rescue/js/folderContents.js?v=20261222"></script>
+<script src="/static/rescue/js/sidebar.js"></script>
+<script src="/static/rescue/js/rescueCards.js"></script>
+<script src="/static/rescue/js/official_catalog.js?v=20260907"></script>
+<script src="/static/rescue/js/knowledge.js?v=20261223"></script>
+</body>
+</html>

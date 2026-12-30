@@ -1,0 +1,142 @@
+/* ============================================
+   人脸识别摄像头组件（登录页 + 个人中心共用）
+   - 摄像头拍照模态框
+   - 半透明提示弹窗
+   ============================================ */
+
+/* ---- 摄像头模态框 ---- */
+.face-modal-mask {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    backdrop-filter: blur(3px);
+}
+
+.face-modal {
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 16px;
+    padding: 24px;
+    width: 92%;
+    max-width: 480px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    text-align: center;
+}
+
+.face-modal h3 {
+    margin: 0 0 6px;
+    color: #2c3e50;
+    font-size: 20px;
+}
+
+.face-modal .face-modal-tip {
+    color: #7f8c8d;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.face-modal .face-video-wrap {
+    position: relative;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.face-modal video {
+    width: 100%;
+    display: block;
+    transform: scaleX(-1); /* 镜像，与照镜子习惯一致 */
+}
+
+.face-modal .face-video-empty {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+}
+
+.face-modal-btns {
+    margin-top: 18px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.face-modal-btns button {
+    padding: 11px 26px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.face-btn-photo {
+    background: #5a6c7d;
+    color: #fff;
+    flex: 1;
+}
+
+.face-btn-photo:hover {
+    background: #4a5a6a;
+}
+
+.face-btn-cancel {
+    background: #ecf0f1;
+    color: #555;
+}
+
+.face-btn-cancel:hover {
+    background: #dfe4e8;
+}
+
+/* ---- 半透明提示弹窗 ---- */
+.face-notice-mask {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.35);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    backdrop-filter: blur(2px);
+}
+
+.face-notice-box {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(8px);
+    border-radius: 14px;
+    padding: 26px 34px;
+    max-width: 360px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    text-align: center;
+}
+
+.face-notice-box p {
+    margin: 0 0 16px;
+    color: #2c3e50;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.face-notice-box button {
+    padding: 9px 30px;
+    border: none;
+    border-radius: 8px;
+    background: #5a6c7d;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.face-notice-box button:hover {
+    background: #4a5a6a;
+}

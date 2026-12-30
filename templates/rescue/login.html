@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户登录 - 应急救援系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif;
+            background: url('/media/login-bg.png') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            z-index: -1;
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 420px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .login-header h1 {
+            color: #2c3e50;
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .login-header p {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #34495e;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #dcdcdc;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: all 0.2s;
+            background: #fafafa;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #5a6c7d;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(90, 108, 125, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #b0b0b0;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 13px;
+            background: #5a6c7d;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background: #4a5a6a;
+        }
+
+        .btn-submit:active {
+            background: #3d4a57;
+        }
+
+        .login-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .login-actions .btn-submit {
+            margin-top: 0;
+            flex: 1;
+        }
+
+        .btn-face {
+            width: 96px;
+            padding: 13px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-face:hover {
+            background: linear-gradient(135deg, #5a6fd8, #68459a);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 12px 16px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            background: #fff5f5;
+            color: #c53030;
+            border-left: 3px solid #fc8181;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #5a6c7d;
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 5px;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+            color: #4a5a6a;
+        }
+    </style>
+    <!-- 人脸识别组件样式（登录页 + 个人中心共用） -->
+    <link rel="stylesheet" href="/static/rescue/css/face_camera.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1>应急备案系统</h1>
+            <p>请登录以继续使用</p>
+        </div>
+
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="username">用户名</label>
+                <input type="text" id="username" name="username" placeholder="请输入用户名" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="password">密码</label>
+                <input type="password" id="password" name="password" placeholder="请输入密码" required>
+            </div>
+
+            <div class="login-actions">
+                <button type="submit" class="btn-submit">登 录</button>
+                <button type="button" class="btn-face" id="btn-face-login">人脸</button>
+            </div>
+        </form>
+
+        <div class="register-link">
+            还没有账号？<a href="{% url 'register' %}">立即注册</a>
+        </div>
+    </div>
+
+<!-- 人脸识别组件 + 登录页逻辑 -->
+<script src="/static/rescue/js/face_camera.js"></script>
+<script src="/static/rescue/js/login.js"></script>
+</body>
+</html>

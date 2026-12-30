@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>专业人员认证 - 紧急预处理系统</title>
+    <!-- 统一导航栏样式（全站共用，改 sidebar.css 即可） -->
+    <link rel="stylesheet" href="/static/rescue/css/sidebar.css">
+    <style>
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Microsoft Yahei", "PingFang SC", sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px 0;
+}
+
+.header h1 {
+    color: #fff;
+    font-size: 36px;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+}
+
+.header p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 18px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.card h2 {
+    color: #667eea;
+    margin-bottom: 25px;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e0e7ff;
+}
+
+.info-box {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border-left: 5px solid #0ea5e9;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.info-box h3 {
+    color: #0369a1;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.info-box ul {
+    margin-left: 20px;
+    color: #0c4a6e;
+    line-height: 1.8;
+}
+
+.permission-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.permission-level-1 {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.permission-level-2 {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.permission-level-3 {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.permission-level-4 {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.certified-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    color: white;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: #333;
+    font-weight: 500;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background: #fafafa;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #667eea;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+.btn {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    margin-top: 10px;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245, 87, 108, 0.6);
+}
+
+.messages {
+    margin-bottom: 20px;
+}
+
+.message {
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.message-success {
+    background: #d1fae5;
+    color: #065f46;
+    border-left: 4px solid #10b981;
+}
+
+.message-error {
+    background: #fee2e2;
+    color: #991b1b;
+    border-left: 4px solid #ef4444;
+}
+
+.message-info {
+    background: #dbeafe;
+    color: #1e40af;
+    border-left: 4px solid #3b82f6;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.back-link:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* 顶部返回按钮（认证提示页独立入口，不依赖导航栏） */
+.top-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 16px;
+    padding: 10px 18px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.top-back:hover {
+    background: rgba(255, 255, 255, 0.32);
+    transform: translateY(-2px);
+}
+
+.section-divider {
+    height: 2px;
+    background: linear-gradient(to right, transparent, #667eea, transparent);
+    margin: 30px 0;
+}
+
+.option-card {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.option-card:hover {
+    border-color: #667eea;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+}
+
+.option-card h3 {
+    color: #667eea;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.option-card p {
+    color: #64748b;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+    </style>
+</head>
+<body>
+<!-- 统一导航栏（certify 页使用紫色渐变变体，样式见 sidebar.css） -->
+{% include 'rescue/partials/sidebar.html' with variant='certify' %}
+
+<div class="container">
+    <a href="/self-rescue/" class="top-back">← 返回急救页</a>
+    <div class="header">
+        <h1>🔐 专业人员认证</h1>
+        <p>解锁专业救援模块，获取高级急救知识</p>
+    </div>
+
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="message message-{{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- 用户当前状态 -->
+    <div class="card">
+        <h2>📊 当前权限状态</h2>
+        <div style="margin-bottom: 15px;">
+            <span class="permission-badge permission-level-{{ profile.permission_level }}">
+                {{ profile.get_permission_label }}
+            </span>
+        </div>
+        
+        {% if profile.is_certified %}
+        <div class="info-box">
+            <h3>✅ 已认证专业人员</h3>
+            <ul>
+                <li>证书编号：{{ profile.certificate_number }}</li>
+                <li>认证时间：{{ profile.certified_at|date:"Y年m月d日 H:i" }}</li>
+                <li>权限等级：{{ profile.get_permission_label }}</li>
+            </ul>
+        </div>
+        {% else %}
+        <div class="info-box">
+            <h3>⚠️ 未认证用户</h3>
+            <p style="color: #0c4a6e; margin-top: 10px;">
+                您当前是普通用户（4级），无法访问专业救援模块。<br>
+                请选择以下方式进行认证升级：
+            </p>
+        </div>
+        {% endif %}
+    </div>
+
+    {% if not profile.is_certified and profile.permission_level == 4 %}
+    <!-- 认证选项 -->
+    <div class="card">
+        <h2>🔐 选择认证方式</h2>
+        
+        <!-- 选项1：已有证书 -->
+        <div class="option-card">
+            <h3>📜 方式一：输入证书编号认证</h3>
+            <p>如果您已经拥有国家急救员证书，请输入证书编号进行认证。认证成功后将升级为3级专业人员权限。</p>
+            
+            <form method="post" action="{% url 'certify' %}">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="certify">
+                
+                <div class="form-group">
+                    <label for="certificate_number">证书编号：</label>
+                    <input type="text" class="form-control" id="certificate_number" name="certificate_number" 
+                           placeholder="例如：12300090121" required>
+                    <small style="color: #64748b; font-size: 13px; margin-top: 5px; display: block;">
+                        💡 示例证书编号：12300090121、12300090122、12300090123
+                    </small>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">提交认证</button>
+            </form>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- 选项2：报名考试 -->
+        <div class="option-card">
+            <h3>📝 方式二：报名参加急救员考试</h3>
+            <p>如果您还没有急救员证书，可以报名参加国家急救员资格考试。考试通过后将获得证书并自动认证为专业人员。</p>
+            
+            <form method="post" action="{% url 'certify' %}">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="enroll">
+                
+                <button type="submit" class="btn btn-secondary">前往报名中心</button>
+            </form>
+            
+            <p style="color: #64748b; font-size: 14px; margin-top: 10px;">
+                📍 将跳转至国家急救证考试报名中心
+            </p>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- 已认证用户提示 -->
+    {% if profile.is_certified or profile.permission_level <= 3 %}
+    <div class="card">
+        <h2>✅ 您已获得专业人员权限</h2>
+        <div class="info-box">
+            <h3>🎉 恭喜！您可以访问专业救援模块</h3>
+            <ul>
+                <li>✅ 溺水急救专业流程</li>
+                <li>✅ 触电急救排查清单</li>
+                <li>✅ 车祸创伤快速评估</li>
+                <li>✅ 坍塌救援技术规范</li>
+                <li>✅ 烧伤急救处置要点</li>
+                <li>✅ 标准CPR操作流程</li>
+                <li>✅ 多发伤评估指南</li>
+                <li>✅ 通用救援原则</li>
+            </ul>
+        </div>
+        
+        <a href="/pro/" class="btn btn-primary" style="text-decoration: none; display: inline-block; margin-top: 15px;">
+            进入专业救援模块 →
+        </a>
+    </div>
+    {% endif %}
+
+    <div style="text-align: center;">
+        <a href="/" class="back-link">← 返回首页</a>
+    </div>
+</div>
+
+<!-- 页面逻辑脚本（导航栏交互在 sidebar.js） -->
+<script src="/static/rescue/js/sidebar.js"></script>
+<script src="/static/rescue/js/certify.js"></script>
+</body>
+</html>

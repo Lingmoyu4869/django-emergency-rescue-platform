@@ -1,0 +1,184 @@
+[
+  {
+    "name": "老人倒地且叫不醒",
+    "visual": {"person_count": 1, "car_count": 0},
+    "tags": ["down", "uncon", "elder"],
+    "detail": "",
+    "expect": {"risk": 3, "confidence": "high", "need_more_info": false}
+  },
+  {
+    "name": "视觉看到车 + 用户确认交通事故（跨模态印证）",
+    "visual": {"person_count": 1, "car_count": 1, "car_conf": 0.82},
+    "tags": ["traffic"],
+    "detail": "",
+    "expect": {"risk": 3, "confidence": "high", "need_more_info": false}
+  },
+  {
+    "name": "AI看到车但用户未确认交通事故",
+    "visual": {"person_count": 1, "car_count": 1},
+    "tags": ["elder"],
+    "detail": "",
+    "expect": {"risk": 1, "confidence": "low", "need_more_info": true, "conflict_contains": "车辆"}
+  },
+  {
+    "name": "用户确认倒地 + 文字描述着火（双主线索）",
+    "visual": {"person_count": 1, "car_count": 0},
+    "tags": ["down"],
+    "detail": "着火了，有人倒地",
+    "expect": {"risk": 3, "confidence": "high", "need_more_info": false, "evidence_sources": ["visual", "user", "text"]}
+  },
+  {
+    "name": "只输入文字描述着火（文本模态）",
+    "visual": {"person_count": 0, "car_count": 0},
+    "tags": [],
+    "detail": "前面着火了",
+    "expect": {"risk": 3, "confidence": "mid", "need_more_info": false}
+  },
+  {
+    "name": "单纯流血（单一主线索）",
+    "visual": {"person_count": 1, "car_count": 0},
+    "tags": ["bleeding"],
+    "detail": "",
+    "expect": {"risk": 3, "confidence": "mid", "need_more_info": false}
+  },
+  {
+    "name": "流血 + 夜间 + 下雨（1主线索+2佐证）",
+    "visual": {"person_count": 1, "car_count": 0},
+    "tags": ["bleeding", "night", "rain"],
+    "detail": "",
+    "expect": {"risk": 3, "confidence": "high", "need_more_info": false}
+  },
+  {
+    "name": "只有老人和夜间（无主线索，信息不足）",
+    "visual": {"person_count": 1, "car_count": 0},
+    "tags": ["elder", "night"],
+    "detail": "",
+    "expect": {"risk": 1, "confidence": "low", "need_more_info": true}
+  },
+  {
+    "name": "无人无标签（通用安全建议）",
+    "visual": {"person_count": 0, "car_count": 0},
+    "tags": [],
+    "detail": "",
+    "expect": {"risk": 0, "confidence": "low", "need_more_info": false}
+  },
+  {
+    "name": "画面有人但无标签（不能当低风险）",
+    "visual": {"person_count": 1, "car_count": 0},
+    "tags": [],
+    "detail": "",
+    "expect": {"risk": 1, "confidence": "low", "need_more_info": true}
+  },
+  {
+    "name": "画面有人有车但无标签",
+    "visual": {"person_count": 1, "car_count": 1},
+    "tags": [],
+    "detail": "",
+    "expect": {"risk": 1, "confidence": "low", "need_more_info": true, "conflict_contains": "车辆"}
+  },
+  {
+    "name": "只有明显车辆、无人无标签",
+    "visual": {"person_count": 0, "car_count": 1},
+    "tags": [],
+    "detail": "",
+    "expect": {"risk": 1, "confidence": "low", "need_more_info": true}
+  },
+  {
+    "name": "孕妇倒地（双主线索）",
+    "visual": {"person_count": 1, "car_count": 0},
+    "tags": ["pregnant", "down"],
+    "detail": "",
+    "expect": {"risk": 3, "confidence": "high", "need_more_info": false}
+  },
+  {
+    "name": "中暑（单一主线索）",
+    "visual": {"person_count": 1, "car_count": 0},
+    "tags": ["heat_expo"],
+    "detail": "",
+    "expect": {"risk": 2, "confidence": "mid", "need_more_info": false}
+  },
+  {
+    "name": "蛇咬 + 夜间（1主线索+1佐证）",
+    "visual": {"person_count": 1, "car_count": 0},
+    "tags": ["snake", "night"],
+    "detail": "",
+    "expect": {"risk": 2, "confidence": "mid", "need_more_info": false}
+  },
+  {
+    "name": "文字冒烟（未勾选标签）",
+    "visual": {"person_count": 0, "car_count": 0},
+    "tags": [],
+    "detail": "窗户冒烟了",
+    "expect": {"risk": 3, "confidence": "mid", "need_more_info": false}
+  },
+  {
+    "name": "交通事故：视觉+确认+文字三路印证",
+    "visual": {"person_count": 1, "car_count": 1},
+    "tags": ["traffic"],
+    "detail": "两车撞车了",
+    "expect": {"risk": 3, "confidence": "high", "need_more_info": false}
+  },
+  {
+    "name": "老人倒地 + 文字提到老人",
+    "visual": {"person_count": 1, "car_count": 0},
+    "tags": ["down"],
+    "detail": "有个老人摔倒了",
+    "expect": {"risk": 3, "confidence": "mid", "need_more_info": false}
+  },
+  {
+    "name": "疑似中风",
+    "visual": {"person_count": 1, "car_count": 0},
+    "tags": ["stroke_like"],
+    "detail": "",
+    "expect": {"risk": 3, "confidence": "mid", "need_more_info": false}
+  },
+  {
+    "name": "噎住",
+    "visual": {"person_count": 1, "car_count": 0},
+    "tags": ["choking"],
+    "detail": "",
+    "expect": {"risk": 3, "confidence": "mid", "need_more_info": false}
+  },
+  {
+    "name": "烧烫伤",
+    "visual": {"person_count": 1, "car_count": 0},
+    "tags": ["burn_person"],
+    "detail": "",
+    "expect": {"risk": 2, "confidence": "mid", "need_more_info": false}
+  },
+  {
+    "name": "疑似骨折",
+    "visual": {"person_count": 1, "car_count": 0},
+    "tags": ["break_bone"],
+    "detail": "",
+    "expect": {"risk": 2, "confidence": "mid", "need_more_info": false}
+  },
+  {
+    "name": "溺水 + 文字落水（跨模态印证）",
+    "visual": {"person_count": 1, "car_count": 0},
+    "tags": ["drowning"],
+    "detail": "有人落水了",
+    "expect": {"risk": 3, "confidence": "high", "need_more_info": false}
+  },
+  {
+    "name": "触电 + 文字触电（跨模态印证）",
+    "visual": {"person_count": 1, "car_count": 0},
+    "tags": ["electric_person"],
+    "detail": "有人触电了",
+    "expect": {"risk": 3, "confidence": "high", "need_more_info": false}
+  },
+  {
+    "name": "无标签但文字提到着火（自动补标签）",
+    "visual": {"person_count": 0, "car_count": 0},
+    "tags": [],
+    "detail": "好像烧起来了，还有烟",
+    "expect": {"risk": 3, "confidence": "mid", "need_more_info": false, "labels_include": "起火 / 冒烟"}
+  },
+  {
+    "name": "夜间 + 雨天（仅环境佐证）",
+    "visual": {"person_count": 0, "car_count": 0},
+    "tags": ["night", "rain"],
+    "detail": "",
+    "expect": {"risk": 1, "confidence": "low", "need_more_info": false}
+  }
+]

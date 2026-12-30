@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>急救·马上救（离线可用）</title>
+    <!-- 统一导航栏样式（全站共用，改 static/rescue/css/sidebar.css 即可） -->
+    <link rel="stylesheet" href="/static/rescue/css/sidebar.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", "PingFang SC", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #fff;
+        }
+
+        .title h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .title p {
+            font-size: 16px;
+            font-weight: 300;
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 20px;
+        }
+
+        .btn-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .rescue-btn {
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+               .rescue-btn .icon {
+            font-size: 22px;
+        }
+
+        .rescue-btn.forest { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+        .rescue-btn.fire { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+        .rescue-btn.earthquake { background: #ffedd5; color: #9a3412; border: 1px solid #fed7aa; }
+        .rescue-btn.drown { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
+        .rescue-btn.electric { background: #ede9fe; color: #5b21b6; border: 1px solid #ddd6fe; }
+        .rescue-btn.car { background: #ffe4e6; color: #9f1239; border: 1px solid #fecdd3; }
+        .rescue-btn.pro { background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0; }
+
+        /* ===== 用户自定义内容 ===== */
+        .rescue-btn.custom {
+            background: #f0fdf4;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+
+        .btn-wrap {
+            position: relative;
+        }
+
+        .del-btn {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #f5576c;
+            color: #fff;
+            border: 2px solid #fff;
+            font-size: 13px;
+            line-height: 1;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            box-shadow: 0 2px 6px rgba(245, 87, 108, 0.5);
+        }
+
+        .btn-wrap:hover .del-btn {
+            display: flex;
+        }
+
+        .rescue-btn-add {
+            padding: 14px;
+            border: 2px dashed #cbd5e1;
+            background: rgba(255, 255, 255, 0.6);
+            color: #94a3b8;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .rescue-btn-add:hover {
+            border-color: #667eea;
+            color: #667eea;
+            background: #f5f7ff;
+        }
+
+        /* 更多工具分组标题 */
+        .module-group-title {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #64748b;
+            margin: 18px 0 8px;
+            padding-top: 14px;
+            border-top: 1px dashed #e2e8f0;
+        }
+        .module-group-title .count {
+            background: #e2e8f0;
+            color: #475569;
+            font-size: 11px;
+            border-radius: 999px;
+            padding: 1px 8px;
+        }
+
+        /* 🧰 更多工具（用户自定义模块收纳区） */
+        .more-add {
+            margin-left: auto;
+            border: 1px dashed rgba(255, 255, 255, 0.55);
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .more-add:hover { background: rgba(255, 255, 255, 0.28); }
+        .more-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 14px;
+        }
+        .more-grid .btn-wrap { position: relative; }
+        .more-grid .rescue-btn.custom {
+            width: 100%;
+            justify-content: center;
+            padding: 14px;
+            font-size: 15px;
+            text-align: center;
+        }
+        .more-empty {
+            margin-top: 14px;
+            padding: 26px 18px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 14px;
+            line-height: 1.9;
+            border: 1px dashed rgba(255, 255, 255, 0.35);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .more-empty span { font-size: 12px; color: rgba(255, 255, 255, 0.5); }
+
+        /* 更多工具内部分组：家庭风险卡片（前） + 自定义模块（后） */
+        .more-group + .more-group {
+            margin-top: 24px;
+            padding-top: 22px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.25);
+        }
+        .more-group .section-head { margin-bottom: 12px; }
+        .more-group .section-head .sec-icon { font-size: 18px; }
+        .more-group .section-head .sec-name { font-size: 16px; }
+        .more-group .more-grid { margin-top: 0; }
+
+        .folder-icon-box {
+            position: relative;
+        }
+
+        .folder-icon-box .del-btn {
+            top: -4px;
+            right: -4px;
+        }
+
+        /* 添加弹窗 */
+        .custom-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 10500;
+            backdrop-filter: blur(2px);
+        }
+
+        .custom-overlay.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .custom-modal {
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px;
+            width: 90%;
+            max-width: 480px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: modalFadeIn 0.3s ease;
+            position: relative;
+        }
+
+        .custom-modal h3 {
+            color: #334155;
+            font-size: 19px;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .custom-option {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #fff;
+            text-align: left;
+            width: 100%;
+            font-size: 15px;
+            color: #334155;
+        }
+
+        .custom-option:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 14px rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .custom-option .opt-icon {
+            font-size: 26px;
+        }
+
+        .custom-option .opt-title {
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .custom-option .opt-desc {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .custom-input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 15px;
+            margin-bottom: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+            box-sizing: border-box;
+        }
+
+        .custom-input:focus {
+            border-color: #667eea;
+        }
+
+        .custom-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 6px;
+        }
+
+        .custom-actions .c-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .c-btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+        }
+
+        .c-btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .c-btn-ghost {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .c-btn-ghost:hover {
+            background: #e2e8f0;
+        }
+
+        .c-btn-danger {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        /* 逐张编辑卡片 */
+        .entry-step-info {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+
+        .entry-preview {
+            display: none;
+            margin: 10px 0 14px;
+            border-radius: 10px;
+            max-width: 100%;
+            max-height: 220px;
+            object-fit: contain;
+            border: 1px solid #e2e8f0;
+        }
+
+        .entry-img-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 10px;
+            background: #f8fafc;
+            color: #64748b;
+            font-size: 14px;
+            cursor: pointer;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+        }
+
+        .entry-img-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .entry-textarea {
+            width: 100%;
+            min-height: 110px;
+            padding: 12px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+            resize: vertical;
+            outline: none;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        .entry-textarea:focus {
+            border-color: #667eea;
+        }
+
+        .entry-tip {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .custom-tipbar {
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px dashed #f59e0b;
+            color: #b45309;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        /* 自定义文件夹内容中的条目卡片 */
+        .custom-entry-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .custom-entry-card img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 8px;
+            margin: 0 0 12px;
+        }
+
+        .custom-entry-card h5 {
+            color: #334155;
+            font-size: 15px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .custom-entry-card p {
+            color: #475569;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            font-size: 14px;
+        }
+
+
+                .content {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 24px;
+            margin-top: 24px;
+            display: none;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            border: 1px solid #f1f5f9;
+            color: #475569;
+        }
+
+        /* 左右分栏布局 */
+        .content-layout {
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .content-text {
+            line-height: 1.8;
+            font-size: 14px;
+            white-space: pre-line;
+        }
+
+        /* 文件夹区域 */
+        .folders-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .folder-icon-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .folder-icon-box:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        .folder-icon-box.active {
+            background: #e0e7ff;
+            border-color: #a5b4fc;
+        }
+
+        .folder-svg {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 8px;
+        }
+
+        .folder-label {
+            font-size: 13px;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        /* 文件夹内容展开区域 */
+                /* 文件夹内容展开区域 - 修改为弹出框 */
+        .folder-content-area {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            display: none;
+            z-index: 10000;
+            overflow-y: auto;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        .folder-content-area.active {
+            display: block;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* 弹出框遮罩层 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 9999;
+            backdrop-filter: blur(2px);
+        }
+
+        .modal-overlay.active {
+            display: block;
+        }
+
+        .folder-content-area h4 {
+            color: #334155;
+            font-size: 20px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        /* 关闭按钮 */
+        .close-modal {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            border: none;
+            font-size: 20px;
+            color: #64748b;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+
+        .folder-content-area img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin: 12px 0;
+            border: 1px solid #e2e8f0;
+        }
+
+        .plant-card, .animal-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .plant-card h5, .animal-card h5 {
+            color: #334155;
+            font-size: 15px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .danger-tag {
+            display: inline-block;
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-left: 8px;
+        }
+
+        .safe-tag {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-left: 8px;
+        }
+
+        /* ===== 引导卡片（阶段1）：一步一屏速查 ===== */
+        .guide-entry {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f5576c, #ff9a44);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 14px rgba(245, 87, 108, 0.35);
+            transition: all 0.25s;
+            font-family: inherit;
+        }
+        .guide-entry:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.45);
+        }
+        .guide-entry .icon { font-size: 22px; }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 14px;
+            margin-top: 6px;
+        }
+        .card-item {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+        .card-item:hover {
+            border-color: #667eea;
+            box-shadow: 0 6px 18px rgba(102, 126, 234, 0.18);
+            transform: translateY(-3px);
+        }
+        .card-item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .card-item-icon { font-size: 32px; }
+        .danger-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 20px;
+            color: #fff;
+            white-space: nowrap;
+        }
+        .danger-badge.d3 { background: #dc2626; }
+        .danger-badge.d2 { background: #f97316; }
+        .danger-badge.d1 { background: #eab308; }
+        .card-item-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+        .card-item-sub {
+            font-size: 12px;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        /* 步骤播放屏 */
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .step-header-icon { font-size: 34px; }
+        .step-header-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+        .step-progress {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+        .step-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #f5576c);
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+
+        .step-screen {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 26px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .step-tag {
+            display: inline-block;
+            background: #fee2e2;
+            color: #b91c1c;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+        .step-tag.done { background: #dcfce7; color: #15803d; }
+        .step-no {
+            width: 52px;
+            height: 52px;
+            line-height: 52px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+        }
+        .step-title-big {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        .step-desc {
+            font-size: 15px;
+            color: #475569;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+        .first-action .step-title-big { color: #b91c1c; font-size: 20px; }
+
+        .step-detail-btn {
+            background: #eef2ff;
+            color: #4f46e5;
+            border: 1px solid #c7d2fe;
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .step-detail-btn:hover { background: #e0e7ff; }
+
+        .step-nav {
+            display: flex;
+            gap: 12px;
+        }
+        .step-btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .step-btn.primary { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; }
+        .step-btn.primary:hover { opacity: 0.9; }
+        .step-btn.ghost { background: #f1f5f9; color: #64748b; }
+        .step-btn.ghost:hover { background: #e2e8f0; }
+
+        /* 总结屏：禁忌 / 停手信号 */
+        .donts-box {
+            background: #fef2f2;
+            border: 2px solid #ef4444;
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+        .donts-box .box-title { color: #b91c1c; font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+        .donts-box ul { padding-left: 20px; }
+        .donts-box li { color: #991b1b; font-size: 14px; line-height: 1.9; }
+        .stop-box {
+            background: #f0fdf4;
+            border: 2px solid #22c55e;
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+        .stop-box .box-title { color: #15803d; font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+        .stop-box ul { padding-left: 20px; }
+        .stop-box li { color: #166534; font-size: 14px; line-height: 1.9; }
+        .source-line {
+            font-size: 12px;
+            color: #94a3b8;
+            text-align: left;
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .content-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .folders-panel {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            
+            .folder-icon-box {
+                flex: 1;
+                min-width: 120px;
+            }
+        }
+
+        /* ===== 急救·马上救 v2：卡片主页 + 弹窗播放 ===== */
+        .pro-entry {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            backdrop-filter: blur(4px);
+            transition: all 0.2s;
+        }
+        .pro-entry:hover {
+            background: rgba(255, 255, 255, 0.32);
+            transform: translateY(-1px);
+        }
+        /* 知识库小入口（桌面在专业版按钮左侧，手机在下方另起一行） */
+        .kb-entry {
+            position: fixed;
+            top: 18px;
+            right: 170px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            backdrop-filter: blur(4px);
+            transition: all 0.2s;
+        }
+        .kb-entry:hover {
+            background: rgba(255, 255, 255, 0.32);
+            transform: translateY(-1px);
+        }
+        @media (max-width: 640px) {
+            .kb-entry {
+                top: 66px;
+                right: 18px;
+            }
+        }
+
+        .card-section {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            padding: 22px;
+            margin-bottom: 26px;
+            backdrop-filter: blur(6px);
+        }
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 18px;
+            color: #fff;
+            flex-wrap: wrap;
+        }
+        .section-head .sec-icon { font-size: 22px; }
+        .section-head .sec-name { font-size: 19px; font-weight: 700; }
+        .section-head .sec-sub { font-size: 12px; color: rgba(255, 255, 255, 0.7); }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 0;
+        }
+        @media (max-width: 900px) {
+            .card-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .card-item {
+            position: relative;
+            background: #fff;
+            border: 2px solid transparent;
+            border-radius: 16px;
+            padding: 18px 16px 16px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+            font-family: inherit;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        }
+        .card-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+        }
+        /* 伤员急救：暖红上边框；事故逃生：冷蓝上边框 */
+        #gridRescue .card-item { border-top: 4px solid #f5576c; }
+        #gridEvac .card-item { border-top: 4px solid #3b82f6; }
+        .card-item .danger-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+        .card-item .card-icon { font-size: 38px; display: block; margin-bottom: 10px; }
+        .card-item .card-name {
+            font-size: 17px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 6px;
+            padding-right: 44px;
+        }
+        .card-item .card-sub { font-size: 12px; color: #94a3b8; line-height: 1.5; }
+
+        /* ===== 播放弹窗（一步一屏） ===== */
+        .card-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            display: none;
+            z-index: 11000;
+            backdrop-filter: blur(3px);
+        }
+        .card-modal-overlay.active { display: block; }
+        .card-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 92%;
+            max-width: 460px;
+            max-height: 88vh;
+            background: #fff;
+            border-radius: 20px;
+            display: none;
+            z-index: 11001;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+            animation: modalPop 0.25s ease;
+        }
+        .card-modal.active { display: flex; flex-direction: column; }
+        @keyframes modalPop {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.92); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+        .card-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            border-bottom: 1px solid #f1f5f9;
+            background: #f8fafc;
+            border-radius: 20px 20px 0 0;
+            flex-shrink: 0;
+        }
+        .cm-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .cm-close {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 50%;
+            background: #e2e8f0;
+            color: #64748b;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+        .cm-close:hover { background: #fecaca; color: #b91c1c; }
+        .card-modal-body {
+            padding: 18px 20px 22px;
+            overflow-y: auto;
+            line-height: 1.6;
+            min-height: 0;
+        }
+
+        /* ===== 播放弹窗内：应急档案选择条（本次为谁施救） ===== */
+        .card-profile-bar {
+            padding: 10px 18px;
+            border-bottom: 1px solid #f1f5f9;
+            background: #f8fafc;
+            display: none;
+            flex-shrink: 0;
+        }
+        .card-profile-bar .cp-label {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .cp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .cp-chip {
+            border: 1.5px solid #e2e8f0;
+            background: #fff;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-family: inherit;
+        }
+        .cp-chip:hover { border-color: #667eea; color: #4f46e5; }
+        .cp-chip.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-color: transparent;
+            color: #fff;
+        }
+
+        /* 身份徽章 + 即时反馈（切换档案时动态变化） */
+        .cp-feedback {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .cp-badges { display: inline-flex; flex-wrap: wrap; gap: 5px; }
+        .cp-badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: #4338ca;
+            background: #e0e7ff;
+            border: 1px solid #c7d2fe;
+            border-radius: 999px;
+            padding: 2px 9px;
+        }
+        .cp-tip { font-size: 12px; color: #64748b; }
+        /* 每步身份专属提醒（贯穿全程） */
+        .ph-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin: 12px 0 0;
+        }
+        .ph-item {
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+            border-left: 4px solid #6366f1;
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 13px;
+            color: #3730a3;
+            line-height: 1.65;
+        }
+        .ph-item.warn {
+            background: #fef2f2;
+            border-color: #fecaca;
+            border-left-color: #ef4444;
+            color: #991b1b;
+            font-weight: 600;
+        }
+        /* 档案信息背书（第一步屏幕下方） */
+        .cp-strip {
+            margin: 10px 0 0;
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 13px;
+            color: #3730a3;
+            line-height: 1.7;
+        }
+        .cp-call {
+            margin: 8px 0 0;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 13px;
+            color: #9a3412;
+            line-height: 1.7;
+            font-weight: 600;
+        }
+        /* 卡片顶部醒目提示（昏迷卡：倒地猝死也归这里） */
+        .first-alert {
+            margin: 12px 0 0;
+            background: #fef2f2;
+            border: 2px solid #f97316;
+            border-radius: 12px;
+            padding: 12px 14px;
+            text-align: left;
+        }
+        .first-alert .fa-title {
+            color: #c2410c;
+            font-size: 15px;
+            font-weight: 800;
+            line-height: 1.5;
+            margin-bottom: 6px;
+        }
+        .first-alert p {
+            margin: 5px 0;
+            font-size: 13px;
+            color: #7c2d12;
+            line-height: 1.7;
+        }
+        .first-alert a {
+            color: #b91c1c;
+            font-weight: 800;
+        }
+        .step-count {
+            text-align: center;
+            font-size: 12px;
+            color: #94a3b8;
+            margin-bottom: 12px;
+        }
+
+        /* 步骤标题行（编号 + 标题 + 补充说明符号） */
+        .step-head-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .step-head-row .step-no { margin: 0; flex-shrink: 0; }
+        .step-head-row .step-title-big { margin: 0; text-align: left; flex: 1; }
+
+        /* 补充说明符号（弱化显示，点击弹详情） */
+        .note-dot {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px 12px;
+            border-radius: 999px;
+            border: 1px dashed #a5b4fc;
+            background: #eef2ff;
+            color: #6366f1;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            flex-shrink: 0;
+            opacity: 0.85;
+            transition: all 0.2s;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+        .note-dot:hover { opacity: 1; background: #e0e7ff; transform: scale(1.08); }
+
+        /* ===== 补充说明弹窗 ===== */
+        .note-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            display: none;
+            z-index: 12000;
+        }
+        .note-overlay.active { display: block; }
+        .note-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 88%;
+            max-width: 420px;
+            max-height: 70vh;
+            overflow-y: auto;
+            background: #fff;
+            border-radius: 16px;
+            z-index: 12001;
+            display: none;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+            animation: modalPop 0.22s ease;
+        }
+        .note-modal.active { display: block; }
+        .note-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 14px 18px;
+            border-bottom: 1px solid #f1f5f9;
+            background: #f8fafc;
+            border-radius: 16px 16px 0 0;
+        }
+        .note-head span {
+            font-weight: 700;
+            color: #334155;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .note-close {
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+            border: none;
+            border-radius: 50%;
+            background: #e2e8f0;
+            color: #64748b;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .note-close:hover { background: #fecaca; color: #b91c1c; }
+        .note-body { padding: 18px; line-height: 1.8; font-size: 14px; color: #475569; }
+        .note-empty {
+            text-align: center;
+            color: #94a3b8;
+            padding: 18px 10px;
+            border: 1px dashed #cbd5e1;
+            border-radius: 10px;
+            background: #f8fafc;
+        }
+
+        /* ===== 卡片级资料弹窗（位于播放弹窗最上层） ===== */
+        .res-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.5);
+            display: none;
+            z-index: 13000;
+            backdrop-filter: blur(2px);
+        }
+        .res-overlay.active { display: block; }
+        .res-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 440px;
+            max-height: 78vh;
+            overflow-y: auto;
+            background: #fff;
+            border-radius: 16px;
+            z-index: 13001;
+            display: none;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4);
+            animation: modalPop 0.22s ease;
+        }
+        .res-modal.active { display: block; }
+        .res-head {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 14px 18px;
+            border-bottom: 1px solid #f1f5f9;
+            background: #f8fafc;
+            border-radius: 16px 16px 0 0;
+        }
+        .res-head span {
+            font-weight: 700;
+            color: #334155;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .res-close {
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+            border: none;
+            border-radius: 50%;
+            background: #e2e8f0;
+            color: #64748b;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .res-close:hover { background: #fecaca; color: #b91c1c; }
+        .res-body { padding: 18px; line-height: 1.8; font-size: 14px; color: #475569; }
+
+        /* 播放弹窗内：图片/细节排版适配 */
+        .card-modal-body img { max-width: 100%; border-radius: 8px; }
+        .card-modal-body h4 {
+            color: #334155;
+            font-size: 16px;
+            margin: 8px 0 12px;
+            font-weight: 600;
+        }
+
+        /* ===== 急救·马上救 v3：分类切换 / 卡片第一件事 / 分支选择 ===== */
+        /* 分类切换按钮（手机端显示，桌面隐藏） */
+        .group-tabs {
+            display: none;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .group-tab {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            backdrop-filter: blur(4px);
+        }
+        .group-tab.active {
+            background: #fff;
+            color: #667eea;
+            border-color: #fff;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+        }
+
+        /* 卡片：显示"第一件事"，信息完整不需点进去才懂 */
+        .card-first {
+            margin-top: 10px;
+            padding: 8px 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .card-item .card-name { padding-right: 0; }
+
+        /* 播放弹窗：卡片级资料入口（整张卡通用的设施/清单） */
+        .card-resources {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .res-btn {
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fde68a;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .res-btn:hover { background: #fde68a; transform: translateY(-1px); }
+
+        /* 情况选择屏 */
+        .choice-screen { text-align: center; }
+        .choice-question {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 18px;
+            line-height: 1.6;
+        }
+        .choice-opt {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: #fff;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            font-family: inherit;
+        }
+        .choice-opt:hover {
+            border-color: #667eea;
+            background: #f5f7ff;
+            transform: translateX(4px);
+        }
+        .choice-icon { font-size: 26px; flex-shrink: 0; }
+        .choice-label { flex: 1; font-size: 15px; font-weight: 600; color: #334155; }
+        .choice-arrow { color: #94a3b8; font-size: 18px; }
+
+        /* 手机端：分类切换 + 只显示当前分类 */
+        @media (max-width: 900px) {
+            .group-tabs { display: flex; }
+            .card-section { display: none; }
+            .card-section.active { display: block; }
+        }
+        @media (min-width: 901px) {
+            .card-section { display: block; }
+        }
+        /* 自定义面板的分区不受手机端分类切换影响，始终显示 */
+        #customPanel .card-section { display: block; }
+
+        /* ===== 我的风险卡片：卡片操作（编辑/删除） ===== */
+        .risk-card-item { position: relative; }
+        .risk-card-ops {
+            position: absolute; top: 8px; right: 8px;
+            display: flex; gap: 4px; opacity: 0; transition: opacity .2s;
+        }
+        .risk-card-item:hover .risk-card-ops { opacity: 1; }
+        .rk-op {
+            width: 26px; height: 26px; border: none; border-radius: 50%;
+            background: #e2e8f0; color: #475569; font-size: 13px;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: all .15s;
+        }
+        .rk-op:hover { background: #e0e7ff; color: #4f46e5; }
+        .rk-op.del:hover { background: #fee2e2; color: #b91c1c; }
+
+        /* 风险提示（未生成卡片时） */
+        .risk-gen-hint {
+            grid-column: 1 / -1;
+            background: #fff7ed; border: 1px solid #fed7aa; border-left: 4px solid #f97316;
+            border-radius: 14px; padding: 18px 20px; color: #7c2d12;
+        }
+        .rgh-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+        .rgh-sub { font-size: 13px; color: #9a3412; line-height: 1.7; }
+
+        /* ===== 风险生成流程弹窗 ===== */
+        .rgf-row {
+            display: flex; gap: 10px; padding: 12px 14px; margin-bottom: 10px;
+            border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc;
+        }
+        .rgf-check { padding-top: 4px; }
+        .rgf-check input { width: 18px; height: 18px; accent-color: #f97316; cursor: pointer; }
+        .rgf-body { flex: 1; min-width: 0; }
+        .rgf-title { font-size: 15px; font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .rgf-level {
+            font-size: 11px; padding: 1px 8px; border-radius: 999px;
+            background: #fde68a; color: #92400e; font-weight: 600;
+        }
+        .rgf-sub { font-size: 12px; color: #94a3b8; margin-top: 3px; }
+        .rgf-src { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+        .rgf-src label {
+            display: flex; align-items: center; gap: 6px; font-size: 13px; color: #475569; cursor: pointer;
+        }
+        .rgf-src input { accent-color: #667eea; cursor: pointer; }
+
+        /* ===== 风险卡片编辑弹窗 ===== */
+        .rk-edit-row { margin-bottom: 12px; }
+        .rk-edit-row label {
+            display: block; font-size: 12px; font-weight: 700; color: #64748b; margin-bottom: 5px;
+        }
+        .rk-edit-row input, .rk-edit-row select, .rk-edit-row textarea {
+            width: 100%; padding: 9px 12px; border: 2px solid #e2e8f0; border-radius: 8px;
+            font-size: 14px; font-family: inherit; outline: none; box-sizing: border-box;
+        }
+        .rk-edit-row input:focus, .rk-edit-row select:focus, .rk-edit-row textarea:focus {
+            border-color: #667eea;
+        }
+        .rk-edit-row textarea { min-height: 70px; resize: vertical; }
+        .rk-edit-tip { font-size: 11px; color: #cbd5e1; margin: 2px 0 12px; line-height: 1.6; }
+
+        /* ===== 急救手册全文阅读弹窗（页面级资料） ===== */
+        .card-modal.guide-modal {
+            max-width: 880px;
+            width: 94%;
+            max-height: 90vh;
+        }
+        @media (max-width: 900px) {
+            .card-modal.guide-modal { width: 96%; }
+        }
+        .guide-modal-body {
+            font-size: 15px;
+            padding: 20px 24px 28px;
+        }
+        .guide-modal-body h4 {
+            color: #991b1b;
+            font-size: 19px;
+            margin: 2px 0 14px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #fee2e2;
+        }
+        .guide-modal-body h5 {
+            color: #334155;
+            font-size: 16px;
+            margin: 18px 0 8px;
+        }
+        .guide-modal-body p { margin: 6px 0; }
+        .guide-modal-body img { max-width: 100%; border-radius: 8px; }
+        .guide-modal-body table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0 16px;
+            font-size: 14px;
+        }
+        .guide-modal-body th,
+        .guide-modal-body td {
+            border: 1px solid #cbd5e1;
+            padding: 8px 10px;
+            vertical-align: top;
+        }
+        .guide-modal-body th { background: #f1f5f9; }
+        .guide-modal-body ul, .guide-modal-body ol { padding-left: 24px; }
+        .guide-modal-body li { margin: 4px 0; }
+
+        /* ===== 主页顶部：官方 / 自定义 并排按钮切换（与 AI 页一致） ===== */
+        .mode-switch {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 0 auto 18px;
+            padding: 6px;
+            max-width: 560px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 16px;
+            backdrop-filter: blur(8px);
+        }
+        .mode-tab {
+            flex: 1;
+            padding: 13px 16px;
+            border: none;
+            border-radius: 12px;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 16px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .mode-tab:hover { background: rgba(255, 255, 255, 0.12); }
+        .mode-tab.active {
+            background: #fff;
+            color: #667eea;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
+        }
+        .mode-panel { display: none; animation: fadeIn 0.35s ease; }
+        .mode-panel.active { display: block; }
+        /* 全局搜索态：官方与自定义同时展示，自定义排第一块 */
+        .mode-panel.search-show { display: block; }
+        body.searching .mode-switch { display: none; }
+        body.searching .card-section { display: block; }
+        .card-section.search-empty-sec { display: none !important; }
+
+        /* ===== 查询栏 ===== */
+        .card-search-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 560px;
+            margin: 0 auto 22px;
+            padding: 0 14px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 999px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+        .card-search-bar .csb-icon { font-size: 18px; }
+        .card-search-bar input {
+            flex: 1;
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 13px 0;
+            font-size: 15px;
+            color: #334155;
+            font-family: inherit;
+        }
+        .card-search-bar input::placeholder { color: #94a3b8; }
+        .card-search-bar .csb-clear {
+            border: none;
+            background: #e2e8f0;
+            color: #64748b;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            font-size: 13px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+        .card-search-bar .csb-clear.show { display: flex; }
+        .search-empty {
+            max-width: 560px;
+            margin: -8px auto 22px;
+            padding: 16px;
+            text-align: center;
+            color: #fff;
+            font-size: 14px;
+            background: rgba(0, 0, 0, 0.18);
+            border: 1px dashed rgba(255, 255, 255, 0.4);
+            border-radius: 12px;
+        }
+
+        /* ===== 折叠：每类默认展示 4 个 + 下拉展开 ===== */
+        .card-grid:not(.expanded) .fold-hidden { display: none !important; }
+        .fold-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin: 14px auto 0;
+            padding: 9px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+        .fold-toggle:hover { background: rgba(255, 255, 255, 0.28); }
+        .fold-toggle .fold-arrow { display: inline-block; transition: transform 0.25s; }
+        .fold-toggle.open .fold-arrow { transform: rotate(180deg); }
+        .search-hidden { display: none !important; }
+
+        /* ===== 自定义面板：文件夹形式卡片 ===== */
+        .custom-folder-card {
+            position: relative;
+            background: #fff;
+            border: 2px solid transparent;
+            border-top: 4px solid #10b981;
+            border-radius: 16px;
+            padding: 18px 16px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+            font-family: inherit;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        }
+        .custom-folder-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+        }
+        .custom-folder-card .cfc-icon { font-size: 38px; display: block; margin-bottom: 10px; }
+        .custom-folder-card .cfc-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 6px;
+            word-break: break-word;
+        }
+        .custom-folder-card .cfc-sub { font-size: 12px; color: #94a3b8; line-height: 1.5; }
+        .custom-folder-card .cfc-del {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 26px;
+            height: 26px;
+            border: none;
+            border-radius: 50%;
+            background: #fee2e2;
+            color: #b91c1c;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .custom-folder-card:hover .cfc-del { opacity: 1; }
+        .custom-empty {
+            grid-column: 1 / -1;
+            padding: 34px 18px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 14px;
+            line-height: 1.9;
+            border: 1px dashed rgba(255, 255, 255, 0.4);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* ===== 自定义名称：重名检测提示 ===== */
+        .name-check {
+            font-size: 13px;
+            margin: -8px 0 14px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+        .name-check.dup { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; }
+        .name-check.ok { background: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d; }
+        .custom-actions .c-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        /* ===== 自定义文件夹内容：编辑 / 删除 / 追加卡片 ===== */
+        .ce-ops { display: flex; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed #e2e8f0; }
+        .ce-op {
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #475569;
+            border-radius: 8px;
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .ce-op:hover { background: #eef2ff; border-color: #a5b4fc; color: #4338ca; }
+        .ce-op.del { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+        .ce-op.del:hover { background: #fee2e2; }
+        .ce-add {
+            display: block;
+            width: 100%;
+            margin-top: 12px;
+            padding: 11px;
+            border: 1px dashed #94a3b8;
+            border-radius: 10px;
+            background: #f8fafc;
+            color: #475569;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .ce-add:hover { background: #eef2ff; border-color: #818cf8; color: #4338ca; }
+    </style>
+
+</head>
+
+<body data-username="{{ request.user.username }}">
+
+<!-- 统一导航栏（内容在 templates/rescue/partials/sidebar.html，全站共用） -->
+{% include 'rescue/partials/sidebar.html' %}
+
+<div class="container">
+    <!-- 专业版入口：右上角小按钮（原"专业救援人员专区"缩小） -->
+    <a href="/pro/" class="pro-entry" title="进入专业救援人员的详细指南（需权限）">📖 专业版 · 详细步骤</a>
+    <!-- 知识库入口：搜索 + 分类浏览全部急救资料 -->
+    <a href="/knowledge/" class="kb-entry" title="搜关键词、按分类找资料">📚 知识库</a>
+
+    <div class="title">
+        <h1>🚨 急救·马上救</h1>
+        <p>人就在你面前（家属 / 同伴 / 现场最近的人）· 跟着一步步做 · 离线可用</p>
+    </div>
+
+    <!-- 身份互链：不是伤者身边的人（路过 / 围观），先去拍照问 AI 判断要不要靠近 -->
+    <div style="max-width:720px;margin:0 auto 4px;background:rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.45);border-radius:999px;padding:9px 16px;text-align:center;font-size:13px;color:#fff;line-height:1.6;">
+        🚶 你是<strong>路过的</strong>、不确定要不要帮？别急着上手 →
+        <a href="/ai/" style="color:#ffd76a;font-weight:800;text-decoration:underline;">🤳 路人帮看看</a>（先判断、零风险也能帮忙）
+    </div>
+
+    <!-- ===== 并排按钮切换：默认「官方」，点击切到「自定义」 ===== -->
+    <div class="mode-switch" role="tablist" aria-label="内容切换">
+        <button type="button" class="mode-tab active" id="officialTab" role="tab" aria-selected="true" aria-controls="officialPanel">📚 官方</button>
+        <button type="button" class="mode-tab" id="customTab" role="tab" aria-selected="false" aria-controls="customPanel">✏️ 自定义</button>
+    </div>
+
+    <!-- ===== 查询栏：按关键词过滤卡片 / 文件夹 ===== -->
+    <div class="card-search-bar">
+        <span class="csb-icon">🔍</span>
+        <input type="text" id="cardSearch" placeholder="搜官方卡片 / 自定义内容，自定义排在最前…">
+        <button type="button" class="csb-clear" id="cardSearchClear" title="清空">✕</button>
+    </div>
+    <div class="search-empty" id="searchEmpty" style="display:none;">没有找到相关内容，换个关键词试试</div>
+
+    <!-- ===== 官方面板 ===== -->
+    <div class="mode-panel active" id="officialPanel">
+        <!-- 分类切换（手机端优先使用，避免找不到卡片） -->
+        <div class="group-tabs">
+            <button class="group-tab active" data-g="rescue" onclick="switchGroup('rescue')">🫀 伤员急救</button>
+            <button class="group-tab" data-g="evac" onclick="switchGroup('evac')">🏃 事故逃生</button>
+        </div>
+
+        <!-- ===== 急救手册：页面级资料（CPR与AED、昏迷等全文 · 不用进卡也能查） ===== -->
+        <section class="card-section" data-g="guides">
+            <div class="section-head">
+                <span class="sec-icon">📚</span>
+                <span class="sec-name">急救手册</span>
+                <span class="sec-sub">长文详解 · 全站通用 · 随时可查</span>
+            </div>
+            <div class="card-grid" id="gridGuides"></div>
+        </section>
+
+        <!-- ===== 引导卡片主页：分"伤员急救 / 事故逃生"两类 ===== -->
+        <section class="card-section" data-g="rescue">
+            <div class="section-head" id="head_rescue">
+                <span class="sec-icon">🫀</span>
+                <span class="sec-name">伤员急救</span>
+                <span class="sec-sub">人受伤了 · 立刻救</span>
+            </div>
+            <div class="card-grid" id="gridRescue"></div>
+        </section>
+
+        <section class="card-section" data-g="evac">
+            <div class="section-head" id="head_evac">
+                <span class="sec-icon">🏃</span>
+                <span class="sec-name">事故逃生</span>
+                <span class="sec-sub">险情发生了 · 快避险</span>
+            </div>
+            <div class="card-grid" id="gridEvac"></div>
+        </section>
+
+    </div>
+
+    <!-- ===== 自定义面板：家庭风险卡片 + 文件夹形式展示用户自定义内容 ===== -->
+    <div class="mode-panel" id="customPanel">
+        <!-- ===== ⚠️ 家庭风险卡片（档案识别生成，归属自定义） ===== -->
+        <section class="card-section more-tools" id="moreSection" data-g="more" style="display:none;">
+            <div class="section-head">
+                <span class="sec-icon">⚠️</span>
+                <span class="sec-name">家庭风险卡片</span>
+                <span class="sec-sub">根据应急档案生成 · 点击播放分步引导 / 编辑 / 删除</span>
+            </div>
+            <div class="more-group" id="riskSection" style="display:none;">
+                <div class="card-grid" id="gridRisk"></div>
+            </div>
+        </section>
+
+        <section class="card-section" data-g="custom">
+            <div class="section-head">
+                <span class="sec-icon">🗂</span>
+                <span class="sec-name">我的自定义</span>
+                <span class="sec-sub">自制图鉴 / 文件夹 · 点击打开</span>
+                <button class="more-add" onclick="OfficialCatalog.openStore({mode:'lite'})">📦 官方内容库</button>
+                <button class="more-add" onclick="CustomAdd.open('module')">＋ 添加自定义模块</button>
+            </div>
+            <div class="card-grid" id="customFolderGrid"></div>
+        </section>
+    </div>
+
+    <!-- 旧版长文内容容器（保留兼容，主页不再直接进入） -->
+    <div class="content" id="content"></div>
+</div>
+
+<!-- 自定义内容添加弹窗 -->
+<div class="custom-overlay" id="customOverlay">
+    <div class="custom-modal">
+        <button class="close-modal" onclick="CustomAdd.close()">✕</button>
+        <div id="customModalBody"></div>
+    </div>
+</div>
+
+<!-- 引导卡片播放弹窗：一步一屏 -->
+<div class="card-modal-overlay" id="cardModalOverlay" onclick="closeCardModal()"></div>
+<div class="card-modal" id="cardModal">
+    <div class="card-modal-header">
+        <div class="cm-title" id="cmTitle"></div>
+        <button class="cm-close" onclick="closeCardModal()">✕</button>
+    </div>
+    <!-- 应急档案选择条：本次为谁施救（有档案时显示） -->
+    <div class="card-profile-bar" id="cardProfileBar">
+        <div class="cp-label">👤 本次施救对象：</div>
+        <div class="cp-chips" id="cpChips"></div>
+        <div class="cp-feedback" id="cpFeedback" style="display:none;"></div>
+    </div>
+    <div class="card-modal-body" id="cardModalBody"></div>
+</div>
+
+<!-- 补充说明弹窗（步骤旁的 ? 符号） -->
+<div class="note-overlay" id="noteOverlay" onclick="closeNote()"></div>
+<div class="note-modal" id="noteModal">
+    <div class="note-head">
+        <span id="noteTitle"></span>
+        <button class="note-close" onclick="closeNote()">✕</button>
+    </div>
+    <div class="note-body" id="noteBody"></div>
+</div>
+
+<!-- 卡片级资料弹窗（播放弹窗顶部黄色按钮，位于最上层） -->
+<div class="res-overlay" id="resOverlay" onclick="closeResource()"></div>
+<div class="res-modal" id="resModal">
+    <div class="res-head">
+        <span id="resTitle"></span>
+        <button class="res-close" onclick="closeResource()">✕</button>
+    </div>
+    <div class="res-body" id="resBody"></div>
+</div>
+
+<!-- 急救手册全文阅读弹窗（页面级资料：CPR与AED、海姆立克、出血等长文） -->
+<div class="card-modal-overlay" id="guideOverlay" onclick="closeGuide()"></div>
+<div class="card-modal guide-modal" id="guideModal">
+    <div class="card-modal-header">
+        <div class="cm-title" id="guideTitle"></div>
+        <button class="cm-close" onclick="closeGuide()">✕</button>
+    </div>
+    <div class="card-modal-body guide-modal-body" id="guideBody"></div>
+</div>
+
+<!-- 风险卡片生成流程弹窗（档案识别风险 → 选择是否生成） -->
+<div class="card-modal-overlay" id="riskGenFlowOverlay" onclick="closeRiskGenFlow()"></div>
+<div class="card-modal" id="riskGenFlowModal" style="max-width:560px;">
+    <div class="card-modal-header">
+        <div class="cm-title">⚠️ 选择生成风险卡片</div>
+        <button class="cm-close" onclick="closeRiskGenFlow()">✕</button>
+    </div>
+    <div class="card-modal-body">
+        <div style="font-size:13px;color:#64748b;line-height:1.7;margin-bottom:12px;">
+            根据应急档案识别到以下风险。勾选要生成的，并为每项选择来源：
+            <b>📦 官方模板</b>（带推荐数据骨架，详细步骤待后续补充）或 <b>✏️ 自定义</b>（生成空白卡片自己填）。
+        </div>
+        <div id="riskGenFlowList"></div>
+        <p style="font-size:11px;color:#cbd5e1;line-height:1.7;">⚠️ 卡片仅作家庭应急备灾提示，不构成医学诊断；生成后可随时编辑 / 删除。</p>
+        <div class="step-nav" style="margin-top:14px;">
+            <button class="step-btn ghost" onclick="closeRiskGenFlow()">取 消</button>
+            <button class="step-btn primary" id="rgfOkBtn" onclick="confirmRiskGenFlow()">✅ 生成卡片</button>
+        </div>
+    </div>
+</div>
+
+<!-- 风险卡片编辑弹窗 -->
+<div class="card-modal-overlay" id="riskEditOverlay" onclick="closeRiskEdit()"></div>
+<div class="card-modal" id="riskEditModal">
+    <div class="card-modal-header">
+        <div class="cm-title">✏️ 编辑风险卡片</div>
+        <button class="cm-close" onclick="closeRiskEdit()">✕</button>
+    </div>
+    <div class="card-modal-body">
+        <div class="rk-edit-row"><label>图标</label><input id="reIcon" maxlength="4" placeholder="如：🧠"></div>
+        <div class="rk-edit-row"><label>卡片标题</label><input id="reTitle" maxlength="50"></div>
+        <div class="rk-edit-row"><label>风险等级</label>
+            <select id="reLevel"><option value="高">高</option><option value="中">中</option><option value="低">低</option></select>
+        </div>
+        <div class="rk-edit-row"><label>第一件事（第一步屏）</label><textarea id="reFirst" placeholder="遇到这种情况首先要做的"></textarea></div>
+        <div class="rk-edit-row"><label>详细内容（图鉴/说明文字）</label><textarea id="reText" placeholder="注意事项等，每行一条"></textarea></div>
+        <p class="rk-edit-tip">详细的分步引导步骤（逐屏播放）编辑功能即将支持；当前可修改标题、第一件事与说明文字。</p>
+        <div class="step-nav">
+            <button class="step-btn ghost" onclick="closeRiskEdit()">取 消</button>
+            <button class="step-btn primary" onclick="saveRiskEdit()">保 存</button>
+        </div>
+    </div>
+</div>
+
+   <!-- 本页使用说明（右下角浮标 + 首次提示） -->
+   {% include 'rescue/partials/guide.html' with guide_page='self_rescue' %}
+   <script src="/static/rescue/js/folderContents.js?v=20261222"></script>
+   <script src="/static/rescue/js/sidebar.js"></script>
+   <script src="/static/rescue/js/self_rescue.js?v=20260907"></script>
+   <script src="/static/rescue/js/custom_rescue.js?v=20260907"></script>
+   <script src="/static/rescue/js/risk_rules.js?v=20260903"></script>
+   <script src="/static/rescue/js/rescueCards.js"></script>
+   <script src="/static/rescue/js/rescue_cards.js?v=20260907"></script>
+   <script src="/static/rescue/js/official_catalog.js?v=20260907"></script>
+
+</body>
+</html>
